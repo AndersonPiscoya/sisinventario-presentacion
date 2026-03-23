@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Manual de Usuario | SisInventario Web</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+/* ── RESET & TOKENS PREMIUM ─────────────────────────────────── */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'Inter',sans-serif;
+  background:#FCFDFF;
+  color:#1E293B;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#CBD5E1;border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:#94A3B8}
+
+:root{
+  --blue:#3B82F6; --blue-d:#2563EB; --blue-l:#EFF6FF; --blue-m:#DBEAFE;
+  --teal:#06B6D4; --teal-l:#ECFEFF;
+  --green:#10B981; --green-l:#ECFDF5;
+  --orange:#F59E0B; --orange-l:#FFFBEB;
+  --purple:#8B5CF6; --purple-l:#F5F3FF;
+  --red:#EF4444; --red-l:#FEF2F2;
+  --slate:#0F172A;
+  
+  --text-1:#0F172A;
+  --text-2:#334155;
+  --text-3:#64748B;
+  
+  --border:#E2E8F0;
+  --bg-hover:#F8FAFC;
+  
+  --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:24px;
+  --sh-sm:0 1px 2px 0 rgba(0,0,0,0.05);
+  --sh-md:0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+  --sh-lg:0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+  --t:all .25s ease;
+}
+
+/* ── LAYOUT ─────────────────────────────────── */
+.doc-layout{display:flex;min-height:100vh}
+
+/* ── SIDEBAR (Fijo) ─────────────────────────── */
+.sidebar{
+  width:280px;background:#FFF;border-right:1px solid var(--border);
+  height:100vh;position:sticky;top:0;overflow-y:auto;
+  padding:32px 24px;display:flex;flex-direction:column;gap:32px;
+}
+.s-brand{display:flex;align-items:center;gap:12px;padding-bottom:24px;border-bottom:1px solid var(--border)}
+.s-mark{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,var(--blue-d),var(--blue));
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:1rem;box-shadow:0 4px 12px rgba(59,130,246,.3);
+}
+.s-name{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.1rem;color:var(--text-1);letter-spacing:-.02em;line-height:1.2}
+.s-name span{display:block;font-size:.7rem;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.05em}
+
+.s-nav{display:flex;flex-direction:column;gap:4px}
+.s-group{font-size:.7rem;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.08em;margin:24px 0 8px 12px}
+.s-link{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 12px;border-radius:var(--r-sm);
+  font-size:.9rem;font-weight:500;color:var(--text-2);
+  transition:var(--t);
+  text-decoration:none;
+}
+.s-link i{font-size:.9rem;width:18px;text-align:center;color:var(--text-3);transition:var(--t)}
+.s-link:hover{background:var(--bg-hover);color:var(--text-1)}
+.s-link:hover i{color:var(--blue)}
+.s-link.active{background:var(--blue-l);color:var(--blue-d);font-weight:600}
+.s-link.active i{color:var(--blue-d)}
+
+/* ── CONTENT AREA ────────────────────────────── */
+.main-content{flex:1;padding:80px;max-width:1050px;margin:0 auto}
+
+/* Header Principal */
+.doc-header{margin-bottom:64px; border-bottom:1px solid var(--border); padding-bottom:40px;}
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--blue-l);color:var(--blue-d);
+  padding:6px 16px;border-radius:100px;
+  font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+  margin-bottom:20px;
+}
+.kicker i{font-size:.8rem}
+.doc-title{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:3.5rem;font-weight:800;letter-spacing:-.03em;
+  color:var(--text-1);line-height:1.1;margin-bottom:24px;
+}
+.doc-desc{font-size:1.25rem;color:var(--text-2);line-height:1.6;max-width:800px;font-weight:400}
+
+/* Artículos / Secciones */
+.doc-section{margin-bottom:80px; scroll-margin-top: 80px;}
+
+/* Títulos de sección */
+.sec-title{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:2rem;font-weight:800;letter-spacing:-.02em;
+  color:var(--text-1);margin-bottom:24px;
+  display:flex;align-items:center;gap:16px;
+}
+.sec-icon{
+  width:48px;height:48px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;
+}
+.si-blue{background:var(--blue-l);color:var(--blue-d)}
+.si-teal{background:var(--teal-l);color:var(--teal)}
+.si-purple{background:var(--purple-l);color:var(--purple)}
+.si-orange{background:var(--orange-l);color:var(--orange)}
+.si-green{background:var(--green-l);color:var(--green)}
+
+.doc-p{font-size:1.05rem;color:var(--text-2);margin-bottom:24px;line-height:1.8}
+.doc-h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.35rem;font-weight:700;color:var(--text-1);margin:48px 0 20px;letter-spacing:-.01em}
+.doc-h4{font-weight:600;font-size:1.05rem;color:var(--text-1);margin:32px 0 12px}
+
+/* Imagen Mockup Placeholder */
+.img-mockup{
+  background:var(--bg-hover);border:1px dashed #CBD5E1;
+  border-radius:var(--r-lg);padding:40px;text-align:center;
+  margin:32px 0;display:flex;flex-direction:column;align-items:center;gap:12px;
+  color:var(--text-3);
+}
+.img-mockup i{font-size:2rem;color:#94A3B8}
+.img-mockup span{font-size:.9rem;font-weight:500}
+
+/* Feature Grid (Cards Pequeñas) */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:32px 0}
+.feat-box{
+  background:#fff;border:1px solid var(--border);
+  border-radius:var(--r-md);padding:24px;
+  box-shadow:var(--sh-sm); transition:var(--t);
+  position:relative;overflow:hidden;
+}
+.feat-box:hover{box-shadow:var(--sh-md); transform:translateY(-2px); border-color:#CBD5E1}
+.fb-title{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1.05rem;color:var(--text-1);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.fb-title i{color:var(--blue);font-size:1.2rem}
+.fb-desc{font-size:.95rem;color:var(--text-2);line-height:1.6}
+
+/* Bloques de Información (Alertas/Tips) */
+.info-block{
+  display:flex;align-items:flex-start;gap:20px;
+  padding:24px 32px;border-radius:var(--r-md);
+  margin:32px 0;line-height:1.6;
+}
+.ib-tip{background:var(--blue-l);border:1px solid var(--blue-m)}
+.ib-tip .ib-icon{color:var(--blue-d)}
+.ib-warn{background:var(--orange-l);border:1px solid #FEF3C7}
+.ib-warn .ib-icon{color:var(--orange)}
+.ib-sec{background:var(--green-l);border:1px solid #D1FAE5}
+.ib-sec .ib-icon{color:var(--green)}
+.ib-icon{font-size:1.5rem;margin-top:2px}
+.ib-content h4{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1.05rem;margin-bottom:6px;color:var(--text-1)}
+.ib-content p{font-size:.95rem;color:var(--text-2);margin:0}
+
+/* Steps (Listas de Pasos a Paso) */
+.step-list{display:flex;flex-direction:column;gap:32px;margin:40px 0;position:relative}
+.step-list::before{
+  content:'';position:absolute;left:19px;top:20px;bottom:20px;
+  width:2px;background:var(--border);z-index:0;
+}
+.step-item{display:flex;gap:24px;position:relative;z-index:1}
+.step-num{
+  width:40px;height:40px;border-radius:50%;
+  background:#fff;border:2px solid var(--blue);color:var(--blue-d);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;font-weight:700;flex-shrink:0;font-family:'Plus Jakarta Sans',sans-serif;
+  box-shadow:0 0 0 8px #FCFDFF;
+}
+.step-content{padding-top:6px}
+.step-content h4{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:8px;color:var(--text-1)}
+.step-content p{font-size:1rem;color:var(--text-2)}
+
+/* Tablas Premium */
+.doc-table{width:100%;border-collapse:collapse;margin:32px 0;background:#fff;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--border);box-shadow:var(--sh-sm)}
+.doc-table th{background:var(--bg-hover);padding:16px 24px;text-align:left;font-size:.85rem;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--border)}
+.doc-table td{padding:16px 24px;border-bottom:1px solid var(--border);font-size:.95rem;color:var(--text-2);vertical-align:top}
+.doc-table tr:last-child td{border-bottom:none}
+.doc-table strong{color:var(--text-1)}
+
+.tag{display:inline-block;padding:4px 10px;border-radius:6px;font-size:.75rem;font-weight:600;text-transform:uppercase}
+.tag-blue{background:var(--blue-l);color:var(--blue-d)}
+.tag-green{background:var(--green-l);color:var(--green)}
+.tag-red{background:var(--red-l);color:var(--red)}
+
+.doc-list{list-style:none;display:flex;flex-direction:column;gap:12px;margin:24px 0}
+.doc-list li{display:flex;align-items:flex-start;gap:12px;font-size:1.05rem;color:var(--text-2)}
+.doc-list li i{font-size:.8rem;margin-top:7px;color:var(--blue)}
+
+</style>
+</head>
+<body>
+
+<div class="doc-layout">
+  
+  <!-- SIDEBAR NAVEGACIÓN -->
+  <aside class="sidebar">
+    <div class="s-brand">
+      <div class="s-mark"><i class="fa-solid fa-cube"></i></div>
+      <div class="s-name">Manual Web<span>SisInventario Pro</span></div>
+    </div>
+    <nav class="s-nav">
+      <a href="#intro" class="s-link active"><i class="fa-solid fa-compass"></i>Introducción</a>
+      
+      <div class="s-group">Gestión Diaria</div>
+      <a href="#bienes" class="s-link"><i class="fa-solid fa-boxes-stacked"></i>Gestión de Bienes</a>
+      <a href="#movimientos" class="s-link"><i class="fa-solid fa-right-left"></i>Transferencias</a>
+      <a href="#qr" class="s-link"><i class="fa-solid fa-qrcode"></i>Etiquetas QR</a>
+      
+      <div class="s-group">Análisis y Cierre</div>
+      <a href="#dashboard" class="s-link"><i class="fa-solid fa-chart-pie"></i>Dashboard y Métricas</a>
+      <a href="#reportes" class="s-link"><i class="fa-solid fa-file-pdf"></i>Reportes PDF/Excel</a>
+      
+      <div class="s-group">Administración (Admin)</div>
+      <a href="#areas" class="s-link"><i class="fa-solid fa-building"></i>Áreas y Dependencias</a>
+      <a href="#seguridad" class="s-link"><i class="fa-solid fa-shield-halved"></i>Usuarios y Roles</a>
+    </nav>
+  </aside>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="main-content">
+    
+    <!-- HEADER -->
+    <header class="doc-header" id="intro">
+      <div class="kicker"><i class="fa-solid fa-book-open"></i>Centro de Ayuda Oficial</div>
+      <h1 class="doc-title">Comprende SisInventario a la perfección.</h1>
+      <p class="doc-desc">Este manual está diseñado para enseñarte desde lo más básico (cómo registrar una silla), hasta opciones avanzadas de auditoría, generación de reportes gerenciales y control estricto de accesos. <strong>Aprende a transformar el desorden físico en control digital.</strong></p>
+    </header>
+
+    <!-- 1. BIENES -->
+    <section class="doc-section" id="bienes">
+      <h2 class="sec-title"><div class="sec-icon si-blue"><i class="fa-solid fa-boxes-stacked"></i></div>1. Gestión de Bienes (El Corazón del Sistema)</h2>
+      <p class="doc-p">Todo empieza aquí. El padrón de bienes es el inventario maestro de la institución. No puedes transferir, dar de baja ni generar reportes si el bien no ha sido registrado primero en este módulo.</p>
+
+      <div class="img-mockup">
+        <i class="fa-regular fa-image"></i>
+        <span>[ REEMPLAZAR AQUÍ CON CAPTURA DE PANTALLA DE LA LISTA DE BIENES ]</span>
+      </div>
+
+      <h3 class="doc-h3">Caso de Uso: ¿Cómo registrar un equipo de cómputo correctamente?</h3>
+      <div class="step-list">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Haz clic en "Nuevo Bien"</h4>
+            <p>Se abrirá un formulario. Lo primero que debes ingresar es el <strong>Código Patrimonial</strong>, que debe ser único y lo suele proporcionar el Estado/Ministerio. Si no lo tienes, el sistema puede generar un código interno único.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Ingresa los Datos Técnicos</h4>
+            <p>Sé detallista: "Laptop de Oficina", Marca Lenovo, Modelo ThinkPad T14, y <strong>muy importante: el Número de Serie</strong>. Las descripciones engañan, el número de serie encriptado no. Esto evitará que alguien cambie un activo valioso por otro de menor valor.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>Asigna la Ubicación Inicial (Punto de Partida)</h4>
+            <p>¿A qué oficina pertenecerá esta laptop el primer día? Selecciona el Área (ej. "Área de Marketing"). Esto automáticamente le creará al Bien su <strong>primer movimiento de asignación</strong> en el historial de trazabilidad.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <h4>Sube una Fotografía Clara</h4>
+            <p>Las descripciones escritas pueden olvidarse; la foto física es irrefutable. Toma una foto clara donde se note el desgaste y, si es posible, el sticker del código de barras físico. El sistema comprimirá la foto automáticamente para no gastar espacio, alojándola en servidores de Cloudinary.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-block ib-warn">
+        <div class="ib-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <div class="ib-content">
+          <h4>¿Me equivoqué al registrar? — Sobre la Eliminación</h4>
+          <p>En auditorías corporativas y gubernamentales, borrar un bien físicamente de la base de datos se considera una práctica fraudulenta grave. Si creaste un bien por duplicado por error, no lo elimines. Utiliza el botón <strong>"Dar de Baja"</strong> y selecciona el motivo "Asignación incorrecta/Registro Duplicado". El bien desaparecerá inmediatamente de los reportes y conteos principales, pero siempre quedará evidenciado en la zona de auditoría como un movimiento documentado, protegiendo tu integridad operativa.</p>
+        </div>
+      </div>
+      
+      <h3 class="doc-h3">Línea de Vida e Historial (Trazabilidad Total)</h3>
+      <p class="doc-p">La innovación más potente de este módulo se esconde en el botón <strong><i class="fa-solid fa-eye"></i> Ver Detalles</strong>. Al hacer clic sobre cualquier activo inventariado, no solo verás su información estática, sino una línea de tiempo vertical inalterable.</p>
+      
+      <p class="doc-p">Este <em>Timeline</em> detalla día, hora, segundo y usuario en red que provocó una alteración. Si un proyector viaja desde Secretaría General hacia Sistemas durante la tarde e inmediatamente es dado de baja al día siguiente, podrás deducir toda la historia con tan solo ojear esta zona de trazabilidad sin margen de duda.</p>
+    </section>
+
+    <hr style="border:none; border-bottom:1px solid var(--border); margin:80px 0;">
+
+    <!-- 2. MOVIMIENTOS -->
+    <section class="doc-section" id="movimientos">
+      <h2 class="sec-title"><div class="sec-icon si-teal"><i class="fa-solid fa-right-left"></i></div>2. Transferencias de Patrimonio</h2>
+      <p class="doc-p">El sistema está diseñado para que nunca se pierda un bien por descuidos burocráticos. Por eso, <strong>está terminantemente prohibido editar la "Sede" o el "Área" manualmente dentro del formulario del bien</strong>. Para pasar de un lugar a otro, debes obligatoriamente entrar a este módulo de Movimientos. Esto es lo que blinda tu cadena de trazabilidad.</p>
+
+      <div class="img-mockup">
+        <i class="fa-regular fa-image"></i>
+        <span>[ REEMPLAZAR AQUÍ CON CAPTURA DE PANTALLA DE LA TABLA DE MOVIMIENTOS RECIENTES ]</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="feat-box" style="border-top:3px solid var(--blue)">
+          <div class="fb-title"><i class="fa-solid fa-truck-fast"></i>Asignación Definitiva (Desplazamiento)</div>
+          <div class="fb-desc">Cuando mueves permanentemente un bien y su responsabilidad legal a otra persona u oficina. Ej: Pasar 10 sillas de Contabilidad permanentemente a Auditoría Fiscal. Todo un suceso que debe ser declarado.</div>
+        </div>
+        <div class="feat-box" style="border-top:3px solid var(--orange)">
+          <div class="fb-title"><i class="fa-solid fa-handshake"></i>Préstamo Temporal</div>
+          <div class="fb-desc">Salidas momentáneas (Ej. Un drone valioso prestado al departamento de Eventos y Protocolo por un lapso de tres días). Requiere ingresar fecha estimada de retorno, así evitas perder de vista la propiedad.</div>
+        </div>
+      </div>
+
+      <h3 class="doc-h3">Guía rápida de Movimientos</h3>
+      <table class="doc-table">
+        <thead>
+          <tr>
+            <th>Tipo Movimiento</th>
+            <th>Impacto en Gráficos</th>
+            <th>Genera Acta Autenticada?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Registro Inicial de Nacimiento</strong></td>
+            <td>Suma +1 activo al Dashboard global</td>
+            <td>Sí <span class="tag tag-blue" style="margin-left:8px">Alta Patrimonial</span></td>
+          </tr>
+          <tr>
+            <td><strong>Desplazamiento a otra Sede</strong></td>
+            <td>Ninguno general, pero eleva los números en la nueva zona</td>
+            <td>Sí <span class="tag tag-green" style="margin-left:8px">Acta Transferencia</span></td>
+          </tr>
+          <tr>
+            <td><strong>Baja Definitiva de Servicio</strong></td>
+            <td>Resta -1 de la torta de activos "Operativos" netos</td>
+            <td>Sí <span class="tag tag-red" style="margin-left:8px">Acta de Baja</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="info-block ib-sec">
+        <div class="ib-icon"><i class="fa-solid fa-fingerprint"></i></div>
+        <div class="ib-content">
+          <h4>Auditoría Ciega</h4>
+          <p>Cuando un analista o usuario común aprueba y dispara una transferencia haciendo clic en "Confirmar Mudanza", en ese estricto milisegundo el sistema "sella" internamente la IP y el User_ID de forma invisible. Jamás podrán decir: "Ese televisor yo no lo moví de área, seguro fue un error del sistema". Las huellas digitales en SisInventario son eternas y perpetuas por garantía de fábrica.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. QR -->
+    <section class="doc-section" id="qr">
+      <h2 class="sec-title"><div class="sec-icon si-purple"><i class="fa-solid fa-qrcode"></i></div>3. Sistema de Etiquetas QR Dinámico</h2>
+      <p class="doc-p">SisInventario automatiza y sepulta a los viejos softwares externos de códigos de barras (como Bartender). Cada vez que das de alta un bien, se calcula matemáticamente un código QR nativo de alta densidad, asociado de por vida a esa computadora o mueble. Tienes dos maneras para exportarlos y enviarlos a la impresora térmica o matriz de puntos:</p>
+
+      <div class="img-mockup" style="background:var(--purple-l); border-color:var(--purple); color:var(--purple)">
+        <i class="fa-solid fa-layer-group" style="color:var(--purple)"></i>
+        <span>[ REEMPLAZAR AQUÍ CON CAPTURA DE PANTALLA DEL LOTE DE 9 ETIQUETAS PDF ]</span>
+      </div>
+
+      <h3 class="doc-h3">Uso Inteligente: Impresión de Grupos Masivos (Batch Printing)</h3>
+      <p class="doc-p">¿Acabas de hacer una adquisición inmensa y de registrar 50 monitores curvos seguidos? Ir uno a uno imprimiendo su QR miniatura destrozará la eficiencia de tu tarde. Entra mejor al "Centro QR" del menú principal.</p>
+      
+      <ul class="doc-list" style="margin-bottom:24px;">
+        <li><i class="fa-solid fa-check"></i>Allí verás todo el inventario de la sede organizado en formato grilla.</li>
+        <li><i class="fa-solid fa-check"></i>Presiona la casilla ("Checkbox") de múltiples equipos para agruparlos libremente.</li>
+        <li><i class="fa-solid fa-check"></i>Al tener 27 equipos marcados, pulsa "Plantilla en Lote PDF".</li>
+        <li><i class="fa-solid fa-check"></i>Inmediatamente SisInventario te escupe un cuadernillo A4. Si observas con cuidado, verás que organizó exactamente paneles distribuidos bajo diseño matricial (generalmente 3 columnas x 3 filas). El formato obedece milimétricamente al papel adhesivo estándar pre-cortado. Te tardaste segundos.</li>
+      </ul>
+    </section>
+
+    <hr style="border:none; border-bottom:1px solid var(--border); margin:80px 0;">
+
+    <!-- 4. DASHBOARD Y MÉTRICAS -->
+    <section class="doc-section" id="dashboard">
+      <h2 class="sec-title"><div class="sec-icon si-blue"><i class="fa-solid fa-chart-pie"></i></div>4. Dashboard Gerencial y Métricas</h2>
+      <p class="doc-p">El ingreso de datos carece de sentido sin estadística procesada. Al visitar "Dashboard", la interfaz dibuja al instante reportes gráficos aéreos sobre la base de datos matriz, midiendo el estado general de los activos institucionales.</p>
+
+      <div class="img-mockup" style="background:var(--blue-l); border-color:var(--blue-d); color:var(--blue-d)">
+        <i class="fa-solid fa-chart-line"></i>
+        <span>[ REEMPLAZAR AQUÍ CON CAPTURA DEL COMPONENTE DE GRÁFICOS DEL DASHBOARD ]</span>
+      </div>
+
+      <h3 class="doc-h3">Métricas Disponibles en Tiempo Real</h3>
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="feat-box">
+          <div class="fb-title"><i class="fa-solid fa-chart-bar"></i>Bienes Activos vs Baja</div>
+          <div class="fb-desc">Descubre qué porcentaje del patrimonio comprado sigue operativo frente al que ya ha cumplido su ciclo de vida útil.</div>
+        </div>
+        <div class="feat-box">
+          <div class="fb-title"><i class="fa-solid fa-chart-pie"></i>Distribución por Estado</div>
+          <div class="fb-desc">Gráfico de anillo (donut) que segmenta todos tus bienes por condición física: Bueno, Regular, Malo, o Chatarra.</div>
+        </div>
+      </div>
+      
+      <div class="info-block ib-tip">
+        <div class="ib-icon"><i class="fa-solid fa-mouse-pointer"></i></div>
+        <div class="ib-content">
+          <h4>Tip de Productividad Interactiva</h4>
+          <p>Los gráficos no son solo imágenes estáticas. Son interactivos. Pasa el cursor sobre cualquier barra o segmento circular para ver la cantidad exacta y el porcentaje correspondiente sin necesidad de ir a contar listas enormes.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. REPORTES PDF / EXCEL -->
+    <section class="doc-section" id="reportes">
+      <h2 class="sec-title"><div class="sec-icon si-orange"><i class="fa-solid fa-file-pdf"></i></div>5. Generador de Reportes PDF/Excel</h2>
+      <p class="doc-p">A diferencia de los engorrosos volcados de base de datos que nadie comprende, el módulo de Reportes empaqueta la información directamente "De la Base a la Carpeta Ejecutiva".</p>
+
+      <h3 class="doc-h3">Módulo "Ready to Print" (Impresión Oficial)</h3>
+      <p class="doc-p">SisInventario elimina el trabajo de formateo manual. Todo reporte generado en PDF sale nativamente con un acabado profesional de institución pública o corporativa.</p>
+
+      <div class="step-list">
+        <div class="step-item">
+          <div class="step-num" style="border-color:var(--orange); color:var(--orange)">
+            <i class="fa-solid fa-file-excel" style="font-size:0.9rem"></i>
+          </div>
+          <div class="step-content">
+            <h4>Inventario General Sábana (Excel/CSV)</h4>
+            <p>El clásico reporte tabular infinito donde se lista ABSOLUTAMENTE todo lo de la institución. Aplica filtros complejos visuales (Ej: Filtrar solo sillas "Malas" entre "Agosto 2023" a "Diciembre 2024") y el Excel respetará exactamente lo que ves en pantalla.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num" style="border-color:var(--red); color:var(--red)">
+            <i class="fa-solid fa-file-signature" style="font-size:0.9rem"></i>
+          </div>
+          <div class="step-content">
+            <h4>Actas de Entrega Parametrizadas (PDF Puro)</h4>
+            <p>Genera Actas Notariales consolidadas por Oficina/Área. El PDF se imprime con el <strong>Logo institucional</strong> superior, márgenes formales y al final de la última página, <strong>dibuja automáticamente la línea de firma de entrega y recepción legal</strong> con los nombres reales de los directores responsables.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr style="border:none; border-bottom:1px solid var(--border); margin:80px 0;">
+
+    <!-- 6. ÁREAS Y DEPENDENCIAS -->
+    <section class="doc-section" id="areas">
+      <h2 class="sec-title"><div class="sec-icon si-teal"><i class="fa-solid fa-building"></i></div>6. Estructura de Áreas y Dependencias</h2>
+      <p class="doc-p">El pilar para que nada "flote" en el sistema es la ubicación geográfica. Para mantener el orden, primero debes configurar el esqueleto o el "árbol de tu edificio", solo así podrás colocar cosas adentro.</p>
+
+      <div class="grid-2">
+        <div class="feat-box" style="border-top:3px solid var(--teal)">
+          <div class="fb-title"><i class="fa-solid fa-sitemap"></i>Jerarquía Multinivel</div>
+          <div class="fb-desc">Puedes crear la Sede Matriz (ej. Edificio Central), y dentro de ella, desplegar Múltiples Áreas (Gerencia General, Logística, Soporte Técnico).</div>
+        </div>
+        <div class="feat-box" style="border-top:3px solid var(--purple)">
+          <div class="fb-title"><i class="fa-solid fa-user-tie"></i>Jefe Responsable</div>
+          <div class="fb-desc">Para cada nueva Área creada, <strong>es obligatorio designar un Responsable titular</strong>. Sin este responsable, el sistema no tendrá a quién cargarle legalmente la custodia de los activos de esa sala al momento de generar el Acta PDF.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. USUARIOS Y ROLES -->
+    <section class="doc-section" id="seguridad" style="margin-bottom:0">
+      <h2 class="sec-title"><div class="sec-icon si-green"><i class="fa-solid fa-shield-halved"></i></div>7. Usuarios, Roles y Seguridad Interna</h2>
+      <p class="doc-p">Módulo restringido y el cerrojo de la plataforma. Solo accesible para Administradores, permite controlar la compartimentalización de quién visualiza qué.</p>
+
+      <h3 class="doc-h3">Matriz de Acceso Estricta</h3>
+      <p class="doc-p">Cuando otorgas acceso a un nuevo trabajador, defines su campo visual y su grado de peligrosidad técnica:</p>
+
+      <table class="doc-table">
+        <thead>
+          <tr>
+            <th>Perfil Asignado</th>
+            <th>Nivel de Capacidad</th>
+            <th>Riesgo Operativo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Administrador Máster</strong></td>
+            <td>Control dios. Accede a todos los rincones, puede crear a otros usuarios, alterar catálogos base y revisar a todos los demás.</td>
+            <td><span class="tag tag-red">Alto (Dueños)</span></td>
+          </tr>
+          <tr>
+            <td><strong>2. Informático Limitado</strong></td>
+            <td>Opera el sistema y transfiere bienes, <strong>pero únicamente de las Áreas cruzadas a su nombre</strong>. Lo que escape de sus áreas, le será invisible.</td>
+            <td><span class="tag tag-blue">Medio (Operarios)</span></td>
+          </tr>
+          <tr>
+            <td><strong>3. Usuario Estándar</strong></td>
+            <td>Rol espectador. Ingresa exclusivamente para revisar su sección, ver cuadros técnicos y exportar PDFs, pero tiene prohibido editar bases de datos.</td>
+            <td><span class="tag tag-green">Bajo (Lectura)</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="info-block ib-warn" style="margin-bottom:0">
+        <div class="ib-icon"><i class="fa-solid fa-eye-slash"></i></div>
+        <div class="ib-content">
+          <h4>Magia Autónoma (Los Muros Ciegos)</h4>
+          <p>Si restringes a un <strong>"Informático"</strong> exclusivamente para gestionar el área de <em>"Tesorería"</em>; cuando él inicie sesión, no sabrá que la institución posee miles de computadoras; en su pantalla y en sus reportes PDF, <strong>solo aparecerán 14 bienes totales (los que pertenecen a su dependencia de Tesorería asignada)</strong>. La separación de roles es totalmente hermética garantizando escalabilidad nacional.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+/* ── SCROLL TO ACTIVE LINK EN SIDEBAR ───────────────── */
+const sections = document.querySelectorAll('.doc-section, .doc-header');
+const navLinks = document.querySelectorAll('.s-link');
+
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { 
+    if (window.scrollY >= s.offsetTop - 150) {
+      cur = s.id; 
+    }
+  });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + cur) {
+      a.classList.add('active');
+    }
+  });
+}, {passive: true});
+</script>
+
+</body>
+</html>
